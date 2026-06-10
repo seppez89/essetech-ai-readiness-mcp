@@ -1,0 +1,53 @@
+{
+  "name": "essetech-ai-readiness-mcp",
+  "version": "1.0.0",
+  "description": "Is your business AI-ready? An MCP server that gives any AI assistant a real AI-readiness assessment, practical AI/automation use-cases for small & medium businesses, and a path to expert help from Essetech (Adelaide, Australia).",
+  "license": "MIT",
+  "author": "Essetech — Jonathon Battifuoco <jonathon@essetech.com.au> (https://essetech.com.au)",
+  "homepage": "https://essetech.com.au",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seppez89/essetech-ai-readiness-mcp"
+  },
+  "type": "module",
+  "bin": {
+    "essetech-ai-readiness-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "smoke": "node scripts/smoke.mjs",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "ai-readiness",
+    "ai-implementation",
+    "automation",
+    "small-business",
+    "smb",
+    "adelaide",
+    "australia",
+    "it-consulting",
+    "essetech"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}

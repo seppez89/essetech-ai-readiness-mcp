@@ -1,0 +1,10 @@
+# Smithery deployment config (https://smithery.ai/docs)
+# No configuration / API keys required — this server runs standalone over stdio.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    required: []
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['dist/index.js'] })
