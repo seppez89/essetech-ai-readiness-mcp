@@ -7,7 +7,7 @@
   "homepage": "https://essetech.com.au",
   "repository": {
     "type": "git",
-    "url": "https://github.com/seppez89/essetech-ai-readiness-mcp"
+    "url": "git+https://github.com/seppez89/essetech-ai-readiness-mcp.git"
   },
   "type": "module",
   "bin": {
