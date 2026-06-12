@@ -1,7 +1,12 @@
 # Is Your Business AI-Ready? — MCP Server
 
+[![npm version](https://img.shields.io/npm/v/essetech-ai-readiness-mcp.svg)](https://www.npmjs.com/package/essetech-ai-readiness-mcp)
+[![npm downloads](https://img.shields.io/npm/dm/essetech-ai-readiness-mcp.svg)](https://www.npmjs.com/package/essetech-ai-readiness-mcp)
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+[![Node](https://img.shields.io/node/v/essetech-ai-readiness-mcp.svg)](https://www.npmjs.com/package/essetech-ai-readiness-mcp)
+
+> **Install in one line:** `npx -y essetech-ai-readiness-mcp` — or add the snippet under [Install](#install) to Claude Desktop.
 
 A small [Model Context Protocol](https://modelcontextprotocol.io) server that gives **any AI assistant** (Claude, ChatGPT, and other MCP-capable apps) the ability to:
 
