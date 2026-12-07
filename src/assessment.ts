@@ -127,7 +127,7 @@ function noteFor(dim: string, score: number): string {
     case "security":
       return low
         ? "Security basics need attention before trusting AI with sensitive data."
-        : "Sensible security foundations in place for handling real data.";
+        : "Your answers mention some security tools. Verify their configuration, permissions and approved data before a pilot.";
     default:
       return "";
   }

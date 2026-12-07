@@ -1,10 +1,10 @@
 {
   "name": "essetech-ai-readiness-mcp",
-  "version": "1.0.0",
-  "description": "Is your business AI-ready? An MCP server that gives any AI assistant a real AI-readiness assessment, practical AI/automation use-cases for small & medium businesses, and a path to expert help from Essetech (Adelaide, Australia).",
+  "version": "1.0.1",
+  "description": "Read-only AI project planning, workflow ideas and Essetech IT/AI services for Adelaide and Australia-wide remote businesses. Local stdio MCP server.",
   "license": "MIT",
-  "author": "Essetech — Jonathon Battifuoco <jonathon@essetech.com.au> (https://essetech.com.au)",
-  "homepage": "https://essetech.com.au",
+  "author": "Essetech \u2014 Jonathon Battifuoco <support@essetech.com.au> (https://www.essetech.com.au)",
+  "homepage": "https://www.essetech.com.au",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/seppez89/essetech-ai-readiness-mcp.git"
@@ -32,12 +32,14 @@
     "ai-readiness",
     "ai-implementation",
     "automation",
-    "small-business",
-    "smb",
     "adelaide",
     "australia",
     "it-consulting",
-    "essetech"
+    "essetech",
+    "managed-it",
+    "workflow-automation",
+    "remote-it-support",
+    "copilot"
   ],
   "engines": {
     "node": ">=18"

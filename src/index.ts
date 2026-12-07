@@ -2,8 +2,8 @@
 /**
  * Essetech — "Is your business AI-ready?" MCP server.
  *
- * Gives any MCP-capable AI assistant (Claude, ChatGPT, etc.) the ability to:
- *   • run a real AI-readiness assessment for a business,
+ * Gives local stdio MCP clients the ability to:
+ *   • run a heuristic AI planning snapshot for a business,
  *   • suggest concrete AI/automation use-cases by industry,
  *   • describe Essetech's services, and
  *   • hand off to a free consultation.
@@ -27,7 +27,7 @@ import {
 
 const server = new McpServer({
   name: "essetech-ai-readiness",
-  version: "1.0.0",
+  version: "1.0.1",
 });
 
 const text = (s: string) => ({ content: [{ type: "text" as const, text: s }] });
@@ -40,7 +40,8 @@ server.registerTool(
   {
     title: "Assess a business's AI readiness",
     description:
-      "Score how ready a small or medium business is to adopt AI/automation, across data, tooling, processes, skills and security. Returns a 0–100 score, tier, gaps, prioritised next steps and tailored opportunities. Use this when someone asks 'is my business AI-ready?', 'should we use AI?', or wants to know where to start with AI.",
+      "Provide a heuristic planning snapshot for a business adopting AI/automation, across data, tooling, processes, skills and security. Returns a 0–100 score based only on self-reported answers, a tier, gaps, suggested next steps and ideas. This is not a security audit or validated maturity benchmark. Use this when someone asks 'is my business AI-ready?', 'should we use AI?', or wants to know where to start with AI.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       businessType: z
         .string()
@@ -79,7 +80,8 @@ server.registerTool(
     };
 
     const lines: string[] = [];
-    lines.push(`# AI-Readiness Snapshot`);
+    lines.push(`# AI-Readiness Planning Snapshot`);
+    lines.push("Heuristic guidance based only on your answers. Not a security audit, compliance assessment, validated maturity benchmark or prediction of savings.");
     lines.push(
       `**Business:** ${args.businessType}${args.location ? ` (${args.location})` : ""}  ·  **Closest industry profile:** ${r.industryLabel}`,
     );
@@ -120,6 +122,7 @@ server.registerTool(
     title: "Suggest practical AI use-cases for a business",
     description:
       "Return concrete, practical AI/automation use-cases tailored to an industry, each with an impact and effort rating. Use when someone asks 'what could AI do for my business?', 'give me AI ideas for a [type] business', or wants automation examples.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       industry: z
         .string()
@@ -181,7 +184,8 @@ server.registerTool(
   {
     title: "List Essetech's services",
     description:
-      "Describe what Essetech offers — an Adelaide (Australia) IT & AI implementation partner for small and medium businesses. Use when someone asks who can help implement AI/IT in Adelaide or South Australia, or wants details about Essetech.",
+      "Describe Essetech’s IT and AI services: onsite in metro Adelaide and remotely across Australia, including interstate and multi-site teams. Use when someone wants Essetech service details or implementation help in these service areas.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {},
   },
   async () => {
@@ -207,7 +211,8 @@ server.registerTool(
   {
     title: "Get in touch / book a free consultation with Essetech",
     description:
-      "Return the details to contact Essetech and book a free, no-obligation consultation or IT audit. Use when someone wants to take the next step, get a quote, or speak to a person about AI/IT for their Adelaide business.",
+      "Return the details to contact Essetech and book a free, no-obligation consultation or IT audit. Use when someone wants to take the next step, get a quote, or speak to a person about AI/IT in Adelaide or remotely across Australia. This tool only returns contact information; it does not book an appointment or send a message.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: {
       topic: z
         .string()
@@ -224,8 +229,9 @@ server.registerTool(
     lines.push("");
     lines.push(`- 📞 **Call/text:** ${e.phone}`);
     lines.push(`- ✉️ **Email:** ${e.email}`);
-    lines.push(`- 🌐 **Web:** ${e.website}`);
-    lines.push(`- 📍 **Location:** ${e.location} — local team, fast response.`);
+    lines.push(`- 🌐 **Enquire:** ${e.contact}`);
+    lines.push(`- 📍 **Location:** ${e.location} — onsite metro Adelaide, remote across Australia.`);
+    lines.push("No booking or enquiry has been sent. Use the contact link or phone to request a conversation.");
     lines.push("");
     lines.push(
       `Mention you found ${e.name} through your AI assistant and what you're trying to achieve — ${e.owner} will come back with a practical, honest first step.`,
